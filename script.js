@@ -107,9 +107,9 @@ function getSelectedDNS() {
 	} else if (document.getElementById('bezmezhau').checked) {
 		return "143.20.64.55, 31.58.216.201";
 	} else if (document.getElementById('geohide').checked) {
-		return "5.175.161.3, 5.175.161.40, 37.221.93.141, 37.221.93.128, 45.13.237.213, 31.25.239.132, 143.20.64.192";
+		return "37.221.93.141, 37.221.93.128, 45.13.237.213, 31.25.239.132, 143.20.64.192";
 	} else if (document.getElementById('geodema').checked) {
-		return "179.236.130.10, 179.236.130.11";
+		return "2.27.169.10, 2.27.169.11";
 	} else if (document.getElementById('google').checked) {
 		return "8.8.8.8, 8.8.4.4, 2001:4860:4860::8888, 2001:4860:4860::8844";
 	}}
