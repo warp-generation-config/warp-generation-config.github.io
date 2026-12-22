@@ -1211,7 +1211,7 @@ document.getElementById('projectsButton').onclick = function() {
 }
 
 document.getElementById('adButton').onclick = function() {
-    window.location.href = 'https://t.me/AgnosiaVPN_bot'
+    window.location.href = 'https://agnosiavpn.vitrinka.net/'
 }
 
 document.getElementById('promoButton').onclick = function() {
@@ -1371,7 +1371,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Функция для проверки, является ли выбранный DNS блокирующим
 function isBlockingDNS() {
-    const blockingDNS = ['comss', 'geohide', 'xbox', 'malw'];
+    const blockingDNS = ['geodema', 'geohide', 'bezmezhau', 'malw'];
     const selectedDNS = getSelectedDNSRadio();
     return blockingDNS.includes(selectedDNS);
 }
