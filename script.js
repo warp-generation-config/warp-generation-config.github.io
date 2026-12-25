@@ -579,11 +579,10 @@ if (isAwg31) {
     - "Стандартный 1"
     - "Стандартный 2"
     - "Стандартный 3"
-    ${msqg}
+    ${msqg}${document.getElementById('aether')?.checked ? `
+    - "Aether"` : ''}
   url: 'http://speed.cloudflare.com/'
-  interval: 300
-rules:
-- MATCH,WARP`
+  interval: 300`
 		if (serversToggle.checked) {
 			awg = `awg: &awg
   amnezia-wg-option:
@@ -634,7 +633,7 @@ rules:
   server: tel.fi.llimonix.pw
   port: 500`;
 			proxyg = `proxy-groups:
-- name: WARP + llimonix
+- name: WARP
   type: select
   icon: https://www.vectorlogo.zone/logos/cloudflare/cloudflare-icon.svg
   proxies:
@@ -651,11 +650,10 @@ rules:
     - "🇪🇪 EE"
     - "[LTE] 🇵🇱 PL"
     - "[LTE] 🇫🇮 FI"
-    - "[LTE] 🇩🇪 DE"
+    - "[LTE] 🇩🇪 DE"${document.getElementById('aether')?.checked ? `
+    - "Aether"` : ''}
   url: 'http://speed.cloudflare.com/'
-  interval: 300
-rules:
-- MATCH,WARP + llimonix`;
+  interval: 300`;
 		}
 
 		const wireGuardText = `warp-common: &warp-common
@@ -670,7 +668,15 @@ rules:
   remote-dns-resolve: true
   dns: [1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001]
 ${awg}
-${msq}
+${msq}${document.getElementById('aether')?.checked ? `
+listeners:
+- name: Aether-socks
+  type: mixed
+  udp: true
+  port: 10808
+  listen: 127.0.0.1
+  proxy: Aether ⚪
+` : ''}
 proxies:
 - name: "Стандартный 1"
   <<: *warp-common
@@ -704,8 +710,36 @@ proxies:
    i1: <b 0x494e56495445207369703a626f624062696c6f78692e636f6d205349502f322e300d0a5669613a205349502f322e302f55445020706333332e61746c616e74612e636f6d3b6272616e63683d7a39684734624b3737366173646864730d0a4d61782d466f7277617264733a2037300d0a546f3a20426f62203c7369703a626f624062696c6f78692e636f6d3e0d0a46726f6d3a20416c696365203c7369703a616c6963654061746c616e74612e636f6d3e3b7461673d313932383330313737340d0a43616c6c2d49443a20613834623463373665363637313040706333332e61746c616e74612e636f6d0d0a435365713a2033313431353920494e564954450d0a436f6e746163743a203c7369703a616c69636540706333332e61746c616e74612e636f6d3e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f7364700d0a436f6e74656e742d4c656e6774683a20300d0a0d0a>
    i2: <b 0x5349502f322e302031303020547279696e670d0a5669613a205349502f322e302f55445020706333332e61746c616e74612e636f6d3b6272616e63683d7a39684734624b3737366173646864730d0a546f3a20426f62203c7369703a626f624062696c6f78692e636f6d3e0d0a46726f6d3a20416c696365203c7369703a616c6963654061746c616e74612e636f6d3e3b7461673d313932383330313737340d0a43616c6c2d49443a20613834623463373665363637313040706333332e61746c616e74612e636f6d0d0a435365713a2033313431353920494e564954450d0a436f6e74656e742d4c656e6774683a20300d0a0d0a>${awg3cConfig}
 ${msqp}
-${proxy}    
-${proxyg}`;
+${proxy}${document.getElementById('aether')?.checked ? `
+- name: "Aether"
+  type: socks5
+  server: 127.0.0.1
+  port: 1819
+proxy-providers:
+  sub:
+    type: http
+    url: https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt
+    path: ./proxy_providers/sub.txt
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: http://cp.cloudflare.com/generate_204
+      interval: 0
+      timeout: 3000
+      lazy: true
+      expected-status: 204
+    dialer-proxy: WARP` : ''}
+${proxyg}${document.getElementById('aether')?.checked ? `
+- type: fallback
+  name: Aether ⚪
+  icon: https://raw.githubusercontent.com/warp-generation-config/warp-generation-config.github.io/refs/heads/main/Aether.png
+  interval: 0
+  lazy: true
+  include-all: true
+  exclude-filter: "MASQUE|Стандартный|Aether"` : ''}
+rules:
+${document.getElementById('aether')?.checked ? `- PROCESS-NAME,aether.exe,DIRECT
+- MATCH,Aether` : `- MATCH,WARP`}`;
         const content = wireGuardText || "No configuration available";
     if (content === "No configuration available") {
         showPopup('No configuration to download', 'Ошибка');
@@ -738,11 +772,10 @@ ClashMASQUE.addEventListener('click', async () => {
   icon: https://www.vectorlogo.zone/logos/cloudflare/cloudflare-icon.svg
   proxies:
     - "MASQUE"
-    - "MASQUE h2"
+    - "MASQUE h2"${document.getElementById('aether')?.checked ? `
+    - "Aether"` : ''}
   url: 'http://speed.cloudflare.com/'
-  interval: 300
-rules:
-- MATCH,WARP`
+  interval: 300`
 
 		const mtuInput = document.querySelector('#infoModal2 #mtu');
 		const mtuVal = mtuInput?.value.trim() || mtuInput?.placeholder || '1280';
@@ -846,7 +879,7 @@ proxies:
   server: tel.fi.llimonix.pw
   port: 500`;
 			proxyg = `proxy-groups:
-- name: WARP + llimonix
+- name: WARP
   type: select
   icon: https://www.vectorlogo.zone/logos/cloudflare/cloudflare-icon.svg
   proxies:
@@ -861,14 +894,13 @@ proxies:
     - "🇪🇪 EE"
     - "[LTE] 🇵🇱 PL"
     - "[LTE] 🇫🇮 FI"
-    - "[LTE] 🇩🇪 DE"
+    - "[LTE] 🇩🇪 DE"${document.getElementById('aether')?.checked ? `
+    - "Aether"` : ''}
   url: 'http://speed.cloudflare.com/'
-  interval: 300
-rules:
-- MATCH,WARP + llimonix`;
-		}
-		
-        const wireGuardText = `msq: &msq
+  interval: 300`;
+}
+
+const wireGuardText = `msq: &msq
   type: masque
   private-key: ${configDataMSQ.privKey}
   public-key: ${configDataMSQ.peer_pub}
@@ -878,7 +910,15 @@ rules:
   udp: true
   remote-dns-resolve: true
   dns: [1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001]  
-  
+${document.getElementById('aether')?.checked ? `
+listeners:
+- name: Aether-socks
+  type: mixed
+  udp: true
+  port: 10808
+  listen: 127.0.0.1
+  proxy: Aether ⚪
+` : ''}
 ${proxy}
 - name: "MASQUE"
   server: 162.159.198.2
@@ -891,8 +931,36 @@ ${proxy}
   sni: 4pda.to
   network: h2
   <<: *msq
-    
-${proxyg}`;
+${document.getElementById('aether')?.checked ? `
+- name: "Aether"
+  type: socks5
+  server: 127.0.0.1
+  port: 1819
+proxy-providers:
+  sub:
+    type: http
+    url: https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt
+    path: ./proxy_providers/sub.txt
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: http://cp.cloudflare.com/generate_204
+      interval: 0
+      timeout: 3000
+      lazy: true
+      expected-status: 204
+    dialer-proxy: WARP` : ''}
+${proxyg}${document.getElementById('aether')?.checked ? `
+- type: fallback
+  name: Aether ⚪
+  icon: https://raw.githubusercontent.com/warp-generation-config/warp-generation-config.github.io/refs/heads/main/Aether.png
+  interval: 0
+  lazy: true
+  include-all: true
+  exclude-filter: "MASQUE|Стандартный|Aether"` : ''}
+rules:
+${document.getElementById('aether')?.checked ? `- PROCESS-NAME,aether.exe,DIRECT
+- MATCH,Aether` : `- MATCH,WARP`}`;
         const content = wireGuardText || "No configuration available";
     if (content === "No configuration available") {
         showPopup('No configuration to download', 'Ошибка');
